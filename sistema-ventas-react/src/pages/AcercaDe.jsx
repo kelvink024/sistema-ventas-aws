@@ -1,12 +1,13 @@
 import pkg from '../../package.json'
+import LogoMarca from '../components/LogoMarca'
 
 const INFO_SOPORTE = {
   sistema: 'ASP-Commerce Hub (POS)',
   version: pkg.version === '0.0.0' ? '1.0.0' : pkg.version,
   compilacion: 'Diciembre 2026',
   desarrollador: 'Kelvin O. Mayorga',
-  whatsappNumero: '50584906011',
-  correoSoporte: 'kelvin.024.mayorga@outlook.com'
+  whatsappNumero: '50588888888',
+  correoSoporte: 'soporte@aspcommerce.com'
 }
 
 function AcercaDe() {
@@ -20,7 +21,26 @@ function AcercaDe() {
     <main className="contenedor">
       <h1>Acerca del sistema</h1>
 
-      <section className="perfil-card">
+      <section
+        className="perfil-card"
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          textAlign: 'center',
+          paddingTop: 28,
+          paddingBottom: 28
+        }}
+      >
+        <LogoMarca />
+        <p style={{ marginTop: 14, opacity: 0.85, maxWidth: 480 }}>
+          Acompañándote a la evolución de tu negocio — Plataforma integral de punto de venta,
+          inventario y gestión multi-tienda.
+        </p>
+      </section>
+
+      <section className="perfil-card" style={{ marginTop: 16 }}>
+        <h2 style={{ marginTop: 0, fontSize: '1.15rem' }}>Información del software</h2>
         <p><strong>Sistema:</strong> {INFO_SOPORTE.sistema}</p>
         <p><strong>Versión del software:</strong> v{INFO_SOPORTE.version}</p>
         <p><strong>Fecha de compilación:</strong> {INFO_SOPORTE.compilacion}</p>
