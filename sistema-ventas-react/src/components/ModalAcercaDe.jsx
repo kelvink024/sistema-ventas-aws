@@ -6,9 +6,9 @@ const INFO_SOPORTE = {
   sistema: 'ASP-Commerce Hub (POS)',
   version: pkg.version === '0.0.0' ? '1.0.0' : pkg.version,
   compilacion: 'Diciembre 2026',
-  desarrollador: 'Kelvin O. Mayorga',
-  whatsappNumero: '50588888888',
-  correoSoporte: 'soporte@aspcommerce.com'
+  desarrollador: 'Ing. Kelvin O. Mayorga',
+  whatsappNumero: '50584906011',
+  correoSoporte: 'kelvin.024.mayorga@outlook.com'
 }
 
 function ModalAcercaDe({ abierto, onCerrar }) {
