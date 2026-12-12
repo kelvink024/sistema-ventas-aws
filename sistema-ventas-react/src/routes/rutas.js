@@ -14,6 +14,5 @@ export const RUTAS = {
   USUARIOS: '/iam-directory',
   MI_TIENDA: '/tenant-profile',
   PERFIL: '/acct-self',
-  ADMINISTRACION: '/sys-audit-root',
-  ACERCA_DE: '/sys-about-info'
+  ADMINISTRACION: '/sys-audit-root'
 }

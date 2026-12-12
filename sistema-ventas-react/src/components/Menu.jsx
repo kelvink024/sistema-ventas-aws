@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { RUTAS } from '../routes/rutas'
+import ModalAcercaDe from './ModalAcercaDe'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
 import { resolverLogoUrl } from '../api/tiendaApi'
@@ -139,8 +141,7 @@ function enlacesPorRol(rol, tieneTiendaActiva) {
       return [
         { to: RUTAS.NEGOCIOS, texto: 'Negocios', icono: iconos.negocios },
         { to: RUTAS.USUARIOS, texto: 'Usuarios', icono: iconos.usuarios },
-        { to: RUTAS.PERFIL, texto: 'Perfil', icono: iconos.perfil },
-        { to: RUTAS.ACERCA_DE, texto: 'Acerca de', icono: iconos.acercaDe }
+        { to: RUTAS.PERFIL, texto: 'Perfil', icono: iconos.perfil }
       ]
     }
     return [
@@ -150,16 +151,14 @@ function enlacesPorRol(rol, tieneTiendaActiva) {
       { to: RUTAS.COMPRAS, texto: 'Compras', icono: iconos.compras },
       { to: RUTAS.PRODUCTOS, texto: 'Productos', icono: iconos.productos },
       { to: RUTAS.USUARIOS, texto: 'Usuarios', icono: iconos.usuarios },
-      { to: RUTAS.MI_TIENDA, texto: 'Mi Tienda', icono: iconos.tienda },
-      { to: RUTAS.ACERCA_DE, texto: 'Acerca de', icono: iconos.acercaDe }
+      { to: RUTAS.MI_TIENDA, texto: 'Mi Tienda', icono: iconos.tienda }
     ]
   }
 
   if (rol === 'cliente') {
     return [
       { to: RUTAS.VENTA_NUEVA, texto: 'Nueva venta', icono: iconos.nuevaVenta },
-      { to: RUTAS.VENTAS, texto: 'Mis ventas', icono: iconos.ventas },
-      { to: RUTAS.ACERCA_DE, texto: 'Acerca de', icono: iconos.acercaDe }
+      { to: RUTAS.VENTAS, texto: 'Mis ventas', icono: iconos.ventas }
     ]
   }
 
@@ -171,14 +170,14 @@ function enlacesPorRol(rol, tieneTiendaActiva) {
     { to: RUTAS.PRODUCTOS, texto: 'Productos', icono: iconos.productos },
     { to: RUTAS.USUARIOS, texto: 'Usuarios', icono: iconos.usuarios },
     { to: RUTAS.MI_TIENDA, texto: 'Mi Tienda', icono: iconos.tienda },
-    { to: RUTAS.PERFIL, texto: 'Perfil', icono: iconos.perfil },
-    { to: RUTAS.ACERCA_DE, texto: 'Acerca de', icono: iconos.acercaDe }
+    { to: RUTAS.PERFIL, texto: 'Perfil', icono: iconos.perfil }
   ]
 }
 
 function Menu({ colapsado = false, onToggle }) {
   const { usuario, tienda, salirDeTienda, logout } = useAuth()
   const { esOscuro, alternarTema } = useTema()
+  const [mostrarAcercaDe, setMostrarAcercaDe] = useState(false)
   const navigate = useNavigate()
 
   function cerrarSesion() {
@@ -197,6 +196,7 @@ function Menu({ colapsado = false, onToggle }) {
   const marcaActual = tienda?.nombre || MARCA
 
   return (
+    <>
     <aside className="sidebar" aria-label="Menú principal">
       <div className="sidebar-cabecera">
         <span className="sidebar-marca" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -264,6 +264,16 @@ function Menu({ colapsado = false, onToggle }) {
         <button
           type="button"
           className="sidebar-tema"
+          onClick={() => setMostrarAcercaDe(true)}
+          title="Acerca de"
+        >
+          {iconos.acercaDe}
+          <span className="etiqueta">Acerca de</span>
+        </button>
+
+        <button
+          type="button"
+          className="sidebar-tema"
           onClick={alternarTema}
           title={esOscuro ? 'Tema claro' : 'Tema oscuro'}
         >
@@ -282,6 +292,8 @@ function Menu({ colapsado = false, onToggle }) {
         </button>
       </div>
     </aside>
+    <ModalAcercaDe abierto={mostrarAcercaDe} onCerrar={() => setMostrarAcercaDe(false)} />
+    </>
   )
 }
 

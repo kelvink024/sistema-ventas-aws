@@ -7,7 +7,6 @@ import ProductoCrear from './pages/ProductoCrear'
 import ProductoEditar from './pages/ProductoEditar'
 import Usuarios from './pages/Usuarios'
 import Perfil from './pages/Perfil'
-import AcercaDe from './pages/AcercaDe'
 import Administracion from './pages/Administracion'
 import Ventas from './pages/Ventas'
 import VentaNueva from './pages/VentaNueva'
@@ -174,7 +173,6 @@ function App() {
           }
         />
         <Route path={RUTAS.PERFIL} element={<Perfil />} />
-        <Route path={RUTAS.ACERCA_DE} element={<AcercaDe />} />
         <Route
           path={RUTAS.ADMINISTRACION}
           element={
