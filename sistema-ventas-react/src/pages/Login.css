@@ -1,0 +1,513 @@
+/* ---------- Login (diseño ASP-Commerce Hub · Claro y Nocturno) ---------- */
+.auth-bg {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0b132b 0%, #1c2541 50%, #001f3f 100%);
+}
+
+html[data-tema='oscuro'] .auth-bg {
+  background: radial-gradient(circle at 20% 20%, #0f2544 0%, #070c16 55%, #04070e 100%);
+}
+
+/* Destellos ambientales */
+.auth-bg::before {
+  content: '';
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  top: -120px;
+  left: -120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.20) 0%, rgba(0, 0, 0, 0) 70%);
+  animation: auth-flotar 9s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.auth-bg::after {
+  content: '';
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  bottom: -150px;
+  right: -150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.18) 0%, rgba(0, 0, 0, 0) 70%);
+  animation: auth-flotar 11s ease-in-out infinite alternate-reverse;
+  pointer-events: none;
+}
+
+/* Botón flotante de tema */
+.auth-tema-btn {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(8px);
+  color: #f8fafc;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, border-color 0.2s;
+}
+
+.auth-tema-btn:hover {
+  background: rgba(30, 41, 59, 0.85);
+  border-color: #38bdf8;
+  transform: translateY(-1px);
+}
+
+/* ---------- Tarjeta ---------- */
+.auth-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1020px;
+  min-height: 560px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  animation: auth-subir 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.25s ease;
+}
+
+.auth-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 65px rgba(56, 189, 248, 0.22);
+}
+
+/* ---------- Columna del logo SVG ---------- */
+.auth-logo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 36px;
+  background: linear-gradient(160deg, #f4f9fd 0%, #e6f2fa 100%);
+  border-right: 1px solid #e2ecf3;
+  overflow: hidden;
+}
+
+.brand-showcase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: auth-zoom 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s backwards;
+}
+
+.brand-orbita {
+  position: relative;
+  width: 270px;
+  height: 240px;
+  display: grid;
+  place-items: center;
+  animation: brand-levitar 4.5s ease-in-out infinite;
+}
+
+.brand-glow {
+  position: absolute;
+  width: 195px;
+  height: 195px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.brand-anillo {
+  position: absolute;
+  width: 224px;
+  height: 224px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(2, 132, 199, 0.28);
+  animation: brand-girar 24s linear infinite;
+  pointer-events: none;
+}
+
+.brand-svg {
+  position: relative;
+  z-index: 1;
+  width: 252px;
+  height: 220px;
+  overflow: visible;
+  filter: drop-shadow(0 8px 18px rgba(2, 132, 199, 0.22));
+  transition: transform 0.35s ease;
+}
+
+.brand-showcase:hover .brand-svg {
+  transform: scale(1.05);
+}
+
+/* Animaciones internas del SVG */
+.brand-letra-a {
+  stroke-dasharray: 520;
+  stroke-dashoffset: 520;
+  animation: brand-trazar 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+}
+
+.brand-circuitos {
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  animation: brand-trazar 1s ease-out 0.65s forwards;
+}
+
+.brand-nodo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: brand-pulso 2.6s ease-in-out infinite;
+}
+
+.brand-nodo.n2 { animation-delay: 0.6s; }
+.brand-nodo.n3 { animation-delay: 1.2s; }
+
+.brand-barras rect {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: brand-barra 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.brand-barras .b1 { animation-delay: 0.75s; }
+.brand-barras .b2 { animation-delay: 0.9s; }
+.brand-barras .b3 { animation-delay: 1.05s; }
+
+.brand-flecha {
+  stroke-dasharray: 110;
+  stroke-dashoffset: 110;
+  animation: brand-trazar 0.8s ease-out 1.1s forwards;
+}
+
+/* Tipografía del logo debajo del SVG */
+.brand-wordmark {
+  text-align: center;
+}
+
+.brand-titulo {
+  font-size: 1.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #0f4c81;
+}
+
+.brand-titulo span {
+  color: #0284c7;
+}
+
+.brand-hub {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: #0f766e;
+}
+
+.brand-hub i {
+  display: inline-block;
+  width: 26px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #14b8a6, transparent);
+}
+
+/* ---------- Columna del formulario ---------- */
+.auth-form-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 56px 52px;
+  background: #ffffff;
+}
+
+.auth-encabezado {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.auth-encabezado h1 {
+  margin: 0 0 6px;
+  display: grid;
+  gap: 2px;
+  font-size: 1.75rem;
+  line-height: 1.25;
+}
+
+.auth-encabezado h1 span {
+  color: #1e293b;
+  font-weight: 700;
+}
+
+.auth-encabezado h1 strong {
+  color: #0284c7;
+  font-weight: 800;
+}
+
+.auth-encabezado p {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.875rem;
+}
+
+.auth-campo {
+  margin-bottom: 16px;
+}
+
+.auth-campo label {
+  display: block;
+  margin-bottom: 6px;
+  color: #1e293b;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.auth-campo input {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.98rem;
+  background: #f8fafc;
+  color: #0f172a;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.auth-campo input:focus {
+  outline: none;
+  transform: translateX(3px);
+  background: #ffffff;
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.22);
+}
+
+.auth-error {
+  margin: 0 0 14px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: #fee2e2;
+  color: #991b1b;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.auth-boton {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #0284c7, #0f4c81);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.30);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.auth-boton:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(14, 165, 233, 0.42);
+}
+
+.auth-boton:active {
+  transform: translateY(0);
+}
+
+.auth-boton:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
+/* ---------- Modo Oscuro en Login ---------- */
+html[data-tema='oscuro'] .auth-card {
+  background: #111827;
+  border: 1px solid #1f2937;
+  box-shadow: 0 26px 65px rgba(0, 0, 0, 0.72);
+}
+
+html[data-tema='oscuro'] .auth-logo {
+  background: radial-gradient(circle at 50% 45%, #13233d 0%, #0b1220 100%);
+  border-right-color: #1f2937;
+}
+
+html[data-tema='oscuro'] .brand-anillo {
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+html[data-tema='oscuro'] .brand-titulo {
+  color: #f8fafc;
+}
+
+html[data-tema='oscuro'] .brand-titulo span {
+  color: #38bdf8;
+}
+
+html[data-tema='oscuro'] .brand-hub {
+  color: #2dd4bf;
+}
+
+html[data-tema='oscuro'] .auth-form-col {
+  background: #111827;
+}
+
+html[data-tema='oscuro'] .auth-encabezado h1 span,
+html[data-tema='oscuro'] .auth-campo label {
+  color: #f1f5f9;
+}
+
+html[data-tema='oscuro'] .auth-encabezado h1 strong {
+  color: #38bdf8;
+}
+
+html[data-tema='oscuro'] .auth-encabezado p {
+  color: #94a3b8;
+}
+
+html[data-tema='oscuro'] .auth-campo input {
+  background: #172033;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+html[data-tema='oscuro'] .auth-campo input:focus {
+  background: #1b263d;
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+}
+
+/* Evita el fondo amarillo chillón del autocompletado en modo oscuro */
+html[data-tema='oscuro'] .auth-campo input:-webkit-autofill,
+html[data-tema='oscuro'] .auth-campo input:-webkit-autofill:hover,
+html[data-tema='oscuro'] .auth-campo input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f8fafc;
+  -webkit-box-shadow: 0 0 0 1000px #172033 inset;
+  border-color: #38bdf8;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+html[data-tema='oscuro'] .auth-error {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+}
+
+/* ---------- Keyframes ---------- */
+.auth-item {
+  animation: auth-derecha 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.d1 { animation-delay: 0.25s; }
+.d2 { animation-delay: 0.35s; }
+.d3 { animation-delay: 0.45s; }
+.d4 { animation-delay: 0.55s; }
+
+@keyframes auth-subir {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+}
+
+@keyframes auth-zoom {
+  from { opacity: 0; transform: scale(0.88); }
+}
+
+@keyframes auth-derecha {
+  from { opacity: 0; transform: translateX(15px); }
+}
+
+@keyframes auth-flotar {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(24px, 18px) scale(1.06); }
+}
+
+@keyframes brand-levitar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes brand-girar {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes brand-trazar {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes brand-pulso {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.35); opacity: 1; }
+}
+
+@keyframes brand-barra {
+  from { transform: scaleY(0); opacity: 0; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 767px) {
+  .auth-card {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-logo {
+    border-right: none;
+    border-bottom: 1px solid #e2ecf3;
+    padding: 24px 20px;
+  }
+
+  html[data-tema='oscuro'] .auth-logo {
+    border-bottom-color: #1f2937;
+  }
+
+  .brand-orbita {
+    width: 170px;
+    height: 150px;
+  }
+
+  .brand-svg {
+    width: 160px;
+    height: 140px;
+  }
+
+  .auth-form-col {
+    padding: 28px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-card,
+  .brand-showcase,
+  .brand-orbita,
+  .brand-anillo,
+  .brand-letra-a,
+  .brand-circuitos,
+  .brand-nodo,
+  .brand-barras rect,
+  .brand-flecha,
+  .auth-item,
+  .auth-bg::before,
+  .auth-bg::after {
+    animation: none;
+  }
+
+  .brand-letra-a,
+  .brand-circuitos,
+  .brand-flecha {
+    stroke-dashoffset: 0;
+  }
+}

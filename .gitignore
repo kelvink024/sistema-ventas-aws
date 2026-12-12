@@ -1,0 +1,16 @@
+# Compilados y dependencias
+bin/
+obj/
+node_modules/
+dist/
+.vs/
+.vscode/
+
+# Informes, respaldos y archivos locales
+*.odt
+*.pdf
+*.sql
+Practica_7_React_src_respaldo/
+Practica_9_src_respaldo/
+.env
+.env.local

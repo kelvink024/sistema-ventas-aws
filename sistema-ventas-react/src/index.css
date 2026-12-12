@@ -1,0 +1,93 @@
+:root {
+  /* ---------- Paleta Océano (Modo Claro por defecto) ---------- */
+  --primario: #0f4c81;
+  --primario-oscuro: #0a3558;
+  --primario-claro: #e3effa;
+  --acento: #14b8a6;
+  --acento-fuerte: #0f766e;
+  --acento-claro: #d9f5f1;
+
+  --fondo: #eef6f9;
+  --superficie: #ffffff;
+  --superficie-alt: #f7fbfd;
+  --tabla-cabecera: #0f4c81;
+  --tabla-cabecera-texto: #ffffff;
+  --texto: #12263a;
+  --texto-suave: #5b7083;
+  --borde: #d5e3ea;
+
+  --exito: #065f46;
+  --exito-fondo: #d1fae5;
+  --error: #991b1b;
+  --error-fondo: #fee2e2;
+  --aviso: #92400e;
+  --aviso-fondo: #fef3c7;
+  --peligro: #dc2626;
+
+  --radio: 12px;
+  --sombra: 0 4px 14px rgba(15, 76, 129, 0.10);
+  --sombra-fuerte: 0 18px 48px rgba(10, 53, 88, 0.28);
+
+  font-size: 14px;
+  color-scheme: light;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+/* ---------- Paleta Nocturna (Modo Oscuro) ---------- */
+html[data-tema='oscuro'] {
+  --primario: #38bdf8;
+  --primario-oscuro: #081220;
+  --primario-claro: rgba(56, 189, 248, 0.16);
+  --acento: #2dd4bf;
+  --acento-fuerte: #0d9488;
+  --acento-claro: rgba(45, 212, 191, 0.16);
+
+  --fondo: #090e17;
+  --superficie: #111827;
+  --superficie-alt: #182234;
+  --tabla-cabecera: #17253b;
+  --tabla-cabecera-texto: #f1f5f9;
+  --texto: #f1f5f9;
+  --texto-suave: #94a3b8;
+  --borde: #263349;
+
+  --exito: #6ee7b7;
+  --exito-fondo: rgba(16, 185, 129, 0.20);
+  --error: #fca5a5;
+  --error-fondo: rgba(239, 68, 68, 0.22);
+  --aviso: #fde047;
+  --aviso-fondo: rgba(234, 179, 8, 0.22);
+  --peligro: #f87171;
+
+  --sombra: 0 6px 18px rgba(0, 0, 0, 0.55);
+  --sombra-fuerte: 0 22px 54px rgba(0, 0, 0, 0.80);
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--fondo);
+  color: var(--texto);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1, h2, h3 {
+  color: var(--primario);
+}
+
+a {
+  color: var(--primario);
+}
+
+:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 2px;
+}
