@@ -119,6 +119,13 @@ const iconos = {
       <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
     </Icono>
   ),
+  acercaDe: (
+    <Icono>
+      <circle cx="12" cy="12" r="9" />
+      <line x1="12" y1="16" x2="12" y2="12" />
+      <line x1="12" y1="8" x2="12.01" y2="8" />
+    </Icono>
+  ),
   chevron: (
     <Icono>
       <polyline points="15 18 9 12 15 6" />
@@ -132,7 +139,8 @@ function enlacesPorRol(rol, tieneTiendaActiva) {
       return [
         { to: RUTAS.NEGOCIOS, texto: 'Negocios', icono: iconos.negocios },
         { to: RUTAS.USUARIOS, texto: 'Usuarios', icono: iconos.usuarios },
-        { to: RUTAS.PERFIL, texto: 'Perfil', icono: iconos.perfil }
+        { to: RUTAS.PERFIL, texto: 'Perfil', icono: iconos.perfil },
+        { to: RUTAS.ACERCA_DE, texto: 'Acerca de', icono: iconos.acercaDe }
       ]
     }
     return [
@@ -142,14 +150,16 @@ function enlacesPorRol(rol, tieneTiendaActiva) {
       { to: RUTAS.COMPRAS, texto: 'Compras', icono: iconos.compras },
       { to: RUTAS.PRODUCTOS, texto: 'Productos', icono: iconos.productos },
       { to: RUTAS.USUARIOS, texto: 'Usuarios', icono: iconos.usuarios },
-      { to: RUTAS.MI_TIENDA, texto: 'Mi Tienda', icono: iconos.tienda }
+      { to: RUTAS.MI_TIENDA, texto: 'Mi Tienda', icono: iconos.tienda },
+      { to: RUTAS.ACERCA_DE, texto: 'Acerca de', icono: iconos.acercaDe }
     ]
   }
 
   if (rol === 'cliente') {
     return [
       { to: RUTAS.VENTA_NUEVA, texto: 'Nueva venta', icono: iconos.nuevaVenta },
-      { to: RUTAS.VENTAS, texto: 'Mis ventas', icono: iconos.ventas }
+      { to: RUTAS.VENTAS, texto: 'Mis ventas', icono: iconos.ventas },
+      { to: RUTAS.ACERCA_DE, texto: 'Acerca de', icono: iconos.acercaDe }
     ]
   }
 
@@ -161,7 +171,8 @@ function enlacesPorRol(rol, tieneTiendaActiva) {
     { to: RUTAS.PRODUCTOS, texto: 'Productos', icono: iconos.productos },
     { to: RUTAS.USUARIOS, texto: 'Usuarios', icono: iconos.usuarios },
     { to: RUTAS.MI_TIENDA, texto: 'Mi Tienda', icono: iconos.tienda },
-    { to: RUTAS.PERFIL, texto: 'Perfil', icono: iconos.perfil }
+    { to: RUTAS.PERFIL, texto: 'Perfil', icono: iconos.perfil },
+    { to: RUTAS.ACERCA_DE, texto: 'Acerca de', icono: iconos.acercaDe }
   ]
 }
 
