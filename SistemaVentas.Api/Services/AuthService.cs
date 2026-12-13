@@ -29,6 +29,12 @@ public class AuthService : IAuthService
             !string.Equals(user.Status, "Activo", StringComparison.OrdinalIgnoreCase))
             return null;
 
+        if (user.EsDemo && user.ExpiraEn.HasValue && user.ExpiraEn.Value <= DateTime.UtcNow)
+        {
+            await DesactivarDemoExpiradoAsync(user.Id);
+            return null;
+        }
+
         if (user.Role != "superadmin" && !user.TiendaActiva)
             return null;
 
@@ -80,6 +86,14 @@ public class AuthService : IAuthService
         }
     }
 
+    private async Task DesactivarDemoExpiradoAsync(long userId)
+    {
+        using var conn = new MySqlConnection(_connectionString);
+        await conn.ExecuteAsync(
+            "UPDATE users SET is_active = 0, status = 'Inactivo', updated_at = NOW() WHERE id = @userId;",
+            new { userId });
+    }
+
     private async Task<AuthUser?> FindByUsernameAsync(string username)
     {
         const string sql = """
@@ -89,7 +103,9 @@ public class AuthService : IAuthService
                    CASE WHEN u.role = 'superadmin' THEN NULL ELSE IFNULL(u.tienda_id, 1) END AS TiendaId,
                    CASE WHEN u.role = 'superadmin' THEN 1 ELSE IFNULL(t.activa, 1) END AS TiendaActiva,
                    IFNULL(u.is_active, 0) AS IsActive,
-                   IFNULL(u.status, '') AS Status
+                   IFNULL(u.status, '') AS Status,
+                   IFNULL(u.es_demo, 0) AS EsDemo,
+                   u.expira_en AS ExpiraEn
             FROM users u
             LEFT JOIN tiendas t ON t.id = u.tienda_id
             WHERE u.username = @username
@@ -106,7 +122,10 @@ public class AuthService : IAuthService
             ?? throw new InvalidOperationException("Jwt:Key no configurado.");
         string issuer = _configuration["Jwt:Issuer"] ?? "SistemaVentas.Api";
         string audience = _configuration["Jwt:Audience"] ?? "SistemaVentas.Client";
-        DateTime expires = DateTime.UtcNow.AddYears(10);
+
+        DateTime expires = user.EsDemo && user.ExpiraEn.HasValue
+            ? DateTime.SpecifyKind(user.ExpiraEn.Value, DateTimeKind.Utc)
+            : DateTime.UtcNow.AddYears(10);
 
         var claims = new List<Claim>
         {
@@ -114,7 +133,8 @@ public class AuthService : IAuthService
             new("name", user.Name),
             new("username", user.Username),
             new("email", user.Email ?? ""),
-            new("role", user.Role)
+            new("role", user.Role),
+            new("es_demo", user.EsDemo ? "true" : "false")
         };
 
         if (user.TiendaId.HasValue)
@@ -127,7 +147,7 @@ public class AuthService : IAuthService
             Subject = new ClaimsIdentity(claims),
             Issuer = issuer,
             Audience = audience,
-            Expires = null,
+            Expires = user.EsDemo ? expires : null,
             SigningCredentials = new SigningCredentials(
                 new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key)),
                 SecurityAlgorithms.HmacSha256)
@@ -143,7 +163,8 @@ public class AuthService : IAuthService
             Username = user.Username,
             Email = user.Email,
             Role = user.Role,
-            TiendaId = user.TiendaId
+            TiendaId = user.TiendaId,
+            EsDemo = user.EsDemo
         };
     }
 }

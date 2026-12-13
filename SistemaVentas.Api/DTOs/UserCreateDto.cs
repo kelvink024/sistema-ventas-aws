@@ -23,4 +23,6 @@ public class UserCreateDto
 
     [StringLength(255)]
     public string? NombreTienda { get; set; }
+
+    public bool EsDemo { get; set; } = false;
 }

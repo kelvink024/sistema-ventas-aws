@@ -19,13 +19,22 @@ function UsuarioForm({
     role: initialData?.role ?? rolesDisponibles[0].valor,
     tiendaId: initialData?.tiendaId ? String(initialData.tiendaId) : '',
     nombreTienda: '',
+    esDemo: false,
     password: ''
   }))
   const [errorLocal, setErrorLocal] = useState('')
 
   function cambiar(e) {
-    const { name, value } = e.target
-    setForm((prev) => ({ ...prev, [name]: value }))
+    const { name, value, type, checked } = e.target
+    if (name === 'esDemo') {
+      setForm((prev) => ({
+        ...prev,
+        esDemo: checked,
+        role: checked ? 'gerente' : prev.role
+      }))
+      return
+    }
+    setForm((prev) => ({ ...prev, [name]: type === 'checkbox' ? checked : value }))
   }
 
   function enviar(e) {
@@ -73,6 +82,7 @@ function UsuarioForm({
         role: form.role,
         tiendaId: esSuperAdmin ? tiendaIdNum : null,
         nombreTienda: form.nombreTienda.trim() || null,
+        esDemo: form.esDemo,
         password: form.password
       })
     }
@@ -148,6 +158,38 @@ function UsuarioForm({
             />
           </div>
 
+          {modo === 'crear' && (esSuperAdmin || rolesDisponibles.some((r) => r.valor === 'gerente')) && (
+            <div
+              className="campo"
+              style={{
+                padding: '12px 14px',
+                borderRadius: 10,
+                border: '1px solid rgba(56, 189, 248, 0.35)',
+                background: 'rgba(14, 165, 233, 0.08)'
+              }}
+            >
+              <label
+                htmlFor="esDemo"
+                style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', margin: 0 }}
+              >
+                <input
+                  id="esDemo"
+                  name="esDemo"
+                  type="checkbox"
+                  checked={form.esDemo}
+                  onChange={cambiar}
+                  style={{ width: 18, height: 18 }}
+                />
+                <span>
+                  <strong>Cuenta Demo para cliente (1 hora de duración)</strong>
+                </span>
+              </label>
+              <span className="campo-ayuda" style={{ display: 'block', marginTop: 6 }}>
+                Asigna permisos de Gerente (sin acceso a Usuarios), simula todas las operaciones sin guardar datos reales en la base de datos y se desactiva automáticamente al pasar 1 hora.
+              </span>
+            </div>
+          )}
+
           <div className="campo">
             <label htmlFor="role">Rol *</label>
             <select
@@ -155,7 +197,7 @@ function UsuarioForm({
               name="role"
               value={form.role}
               onChange={cambiar}
-              disabled={rolBloqueado}
+              disabled={rolBloqueado || form.esDemo}
             >
               {rolesDisponibles.map((r) => (
                 <option key={r.valor} value={r.valor}>

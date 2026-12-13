@@ -253,6 +253,14 @@ function Usuarios() {
                   <span className={`badge badge-rol-${u.role}`}>
                     {etiquetaRol(u.role)}
                   </span>
+                  {u.esDemo && (
+                    <span
+                      className="badge"
+                      style={{ marginLeft: 6, background: 'rgba(245, 158, 11, 0.18)', color: '#f59e0b' }}
+                    >
+                      Demo 1h
+                    </span>
+                  )}
                 </td>
                 <td>
                   <span

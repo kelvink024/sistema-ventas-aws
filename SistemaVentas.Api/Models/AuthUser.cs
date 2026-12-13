@@ -12,4 +12,6 @@ public class AuthUser
     public bool TiendaActiva { get; set; } = true;
     public bool IsActive { get; set; }
     public string Status { get; set; } = "";
+    public bool EsDemo { get; set; }
+    public DateTime? ExpiraEn { get; set; }
 }

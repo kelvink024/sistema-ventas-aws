@@ -15,6 +15,8 @@ public class UserService : IUserService
                t.nombre AS TiendaNombre,
                IFNULL(u.is_active, 0) AS IsActive,
                IFNULL(u.status, '') AS Status,
+               IFNULL(u.es_demo, 0) AS EsDemo,
+               u.expira_en AS ExpiraEn,
                u.manager_id AS ManagerId, m.name AS ManagerName,
                u.created_at AS CreatedAt
         FROM users u
@@ -104,7 +106,8 @@ public class UserService : IUserService
         if (!PuedeGestionarUsuarios(actor))
             return SinPermiso<UserDto>("No tiene permiso para crear usuarios.");
 
-        var rol = dto.Role.Trim().ToLowerInvariant();
+        bool esDemo = dto.EsDemo;
+        var rol = esDemo ? "gerente" : dto.Role.Trim().ToLowerInvariant();
 
         if (!RolesValidos.Contains(rol))
             return UserOpResult<UserDto>.Fail(UserOpStatus.Invalid, "Rol no válido.");
@@ -174,16 +177,16 @@ public class UserService : IUserService
                 """
                 INSERT INTO users
                   (name, username, email, password, role, role_id, tienda_id, must_change_password,
-                   is_active, status, manager_id, created_at, updated_at)
+                   is_active, status, es_demo, expira_en, manager_id, created_at, updated_at)
                 VALUES
                   (@nombre, @username, @correo, @hash, @rol, @rolId, @tiendaId, 0,
-                   1, 'Activo', @managerId, NOW(), NOW());
+                   1, 'Activo', @esDemoInt, IF(@esDemoInt = 1, DATE_ADD(UTC_TIMESTAMP(), INTERVAL 1 HOUR), NULL), @managerId, NOW(), NOW());
                 SELECT LAST_INSERT_ID();
                 """,
-                new { nombre, username, correo, hash, rol, rolId, tiendaId, managerId }, tx);
+                new { nombre, username, correo, hash, rol, rolId, tiendaId, esDemoInt = esDemo ? 1 : 0, managerId }, tx);
 
             await AuditarAsync(conn, tx, id, actor.Id, "CREAR",
-                $"Usuario: {username}; Rol: {rol}; TiendaId: {tiendaId}");
+                $"Usuario: {username}; Rol: {rol}; Demo: {esDemo}; TiendaId: {tiendaId}");
 
             await tx.CommitAsync();
 

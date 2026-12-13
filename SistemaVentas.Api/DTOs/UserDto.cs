@@ -11,6 +11,8 @@ public class UserDto
     public string? TiendaNombre { get; set; }
     public bool IsActive { get; set; }
     public string Status { get; set; } = "";
+    public bool EsDemo { get; set; }
+    public DateTime? ExpiraEn { get; set; }
     public long? ManagerId { get; set; }
     public string? ManagerName { get; set; }
     public DateTime? CreatedAt { get; set; }

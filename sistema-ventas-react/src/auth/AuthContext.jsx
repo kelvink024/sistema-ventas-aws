@@ -78,7 +78,8 @@ export function AuthProvider({ children }) {
       email: datos.email,
       role: datos.role,
       tiendaId: datos.tiendaId,
-      expiresAt: datos.expiresAt
+      expiresAt: datos.expiresAt,
+      esDemo: Boolean(datos.esDemo)
     }
 
     setToken(datos.token)

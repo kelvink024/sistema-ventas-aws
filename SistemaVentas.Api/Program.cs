@@ -57,7 +57,7 @@ builder.Services
         {
             ValidateIssuer = true,
             ValidateAudience = true,
-            ValidateLifetime = false,
+            ValidateLifetime = true,
             RequireExpirationTime = false,
             ValidateIssuerSigningKey = true,
             ValidIssuer = builder.Configuration["Jwt:Issuer"],
@@ -125,6 +125,42 @@ app.UseCors("Frontend");
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
+
+// Middleware para cuentas Demo (1 hora): bloquea /api/users y simula escrituras sin guardar en BD
+app.Use(async (context, next) =>
+{
+    var esDemo = context.User?.FindFirst("es_demo")?.Value == "true";
+    if (esDemo)
+    {
+        var path = context.Request.Path.Value ?? "";
+        if (path.StartsWith("/api/users", StringComparison.OrdinalIgnoreCase))
+        {
+            context.Response.StatusCode = StatusCodes.Status403Forbidden;
+            await context.Response.WriteAsJsonAsync(new
+            {
+                mensaje = "Las cuentas de demostración no tienen acceso al módulo de usuarios."
+            });
+            return;
+        }
+
+        var metodo = context.Request.Method;
+        if (HttpMethods.IsPost(metodo) || HttpMethods.IsPut(metodo) ||
+            HttpMethods.IsPatch(metodo) || HttpMethods.IsDelete(metodo))
+        {
+            context.Response.StatusCode = StatusCodes.Status200OK;
+            await context.Response.WriteAsJsonAsync(new
+            {
+                id = 999999,
+                simulado = true,
+                mensaje = "Modo demostración (1h): acción simulada correctamente. No se guardaron cambios reales en la base de datos."
+            });
+            return;
+        }
+    }
+
+    await next();
+});
+
 app.MapControllers();
 
 // Aplicación React compilada (wwwroot): cualquier ruta que no sea de la API devuelve index.html

@@ -191,7 +191,7 @@ function Menu({ colapsado = false, onToggle }) {
   }
 
   const esSuperAdmin = usuario?.role === 'superadmin'
-  const enlaces = enlacesPorRol(usuario?.role, Boolean(tienda))
+  const enlaces = enlacesPorRol(usuario?.role, Boolean(tienda)).filter((item) => !(usuario?.esDemo && item.to === RUTAS.USUARIOS))
   const inicial = (usuario?.name?.[0] ?? '?').toUpperCase()
   const marcaActual = tienda?.nombre || MARCA
 
