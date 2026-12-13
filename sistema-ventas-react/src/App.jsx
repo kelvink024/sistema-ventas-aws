@@ -27,7 +27,7 @@ function InicioPorRol() {
   if (usuario?.role === 'cliente') {
     return <Navigate to={RUTAS.VENTAS} replace />
   }
-  if (usuario?.role === 'superadmin' && !tienda) {
+  if ((usuario?.role === 'superadmin' || usuario?.esDemo) && !tienda) {
     return <Navigate to={RUTAS.NEGOCIOS} replace />
   }
   return <Navigate to={RUTAS.DASHBOARD} replace />
@@ -38,7 +38,7 @@ function SoloGestion({ children }) {
   if (usuario?.role === 'cliente') {
     return <Navigate to={RUTAS.VENTAS} replace />
   }
-  if (usuario?.role === 'superadmin' && !tienda) {
+  if ((usuario?.role === 'superadmin' || usuario?.esDemo) && !tienda) {
     return <Navigate to={RUTAS.NEGOCIOS} replace />
   }
   return children
@@ -61,7 +61,7 @@ function App() {
         <Route
           path={RUTAS.NEGOCIOS}
           element={
-            <RoleRoute rolesPermitidos={['superadmin']}>
+            <RoleRoute rolesPermitidos={['superadmin', 'gerente']}>
               <NegociosGlobal />
             </RoleRoute>
           }

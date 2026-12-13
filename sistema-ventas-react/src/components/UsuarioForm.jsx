@@ -30,7 +30,8 @@ function UsuarioForm({
       setForm((prev) => ({
         ...prev,
         esDemo: checked,
-        role: checked ? 'gerente' : prev.role
+        role: checked ? 'gerente' : prev.role,
+        tiendaId: checked ? '' : prev.tiendaId
       }))
       return
     }
@@ -80,7 +81,7 @@ function UsuarioForm({
         username: form.username.trim().toLowerCase(),
         email: form.email.trim() || null,
         role: form.role,
-        tiendaId: esSuperAdmin ? tiendaIdNum : null,
+        tiendaId: (esSuperAdmin && !form.esDemo) ? tiendaIdNum : null,
         nombreTienda: form.nombreTienda.trim() || null,
         esDemo: form.esDemo,
         password: form.password
@@ -207,7 +208,7 @@ function UsuarioForm({
             </select>
           </div>
 
-          {esSuperAdmin && (
+          {esSuperAdmin && !form.esDemo && (
             <div className="campo">
               <label htmlFor="tiendaId">Tienda asignada</label>
               <select

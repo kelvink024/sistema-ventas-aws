@@ -141,9 +141,9 @@ public class UserService : IUserService
         {
             using var tx = await conn.BeginTransactionAsync();
 
-            long? tiendaId = actor.Role == "superadmin" ? null : actor.TiendaId;
+            long? tiendaId = (actor.Role == "superadmin" || esDemo) ? null : actor.TiendaId;
 
-            if (actor.Role == "superadmin")
+            if (actor.Role == "superadmin" && !esDemo)
             {
                 if (rol == "superadmin")
                 {

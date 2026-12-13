@@ -16,7 +16,7 @@ export function AuthProvider({ children }) {
       const tiendaActivaId = localStorage.getItem('tiendaActivaId')
 
       // Si es superadmin y no ha entrado a un negocio específico, no pertenece a ninguno
-      if (usuarioActual?.role === 'superadmin' && !tiendaActivaId) {
+      if ((usuarioActual?.role === 'superadmin' || usuarioActual?.esDemo) && !tiendaActivaId) {
         setTienda(null)
         localStorage.removeItem('tienda')
         return null
@@ -45,7 +45,7 @@ export function AuthProvider({ children }) {
         const uParsed = JSON.parse(usuarioGuardado)
         setUsuario(uParsed)
         setToken(tokenGuardado)
-        if (tiendaGuardada && (uParsed.role !== 'superadmin' || localStorage.getItem('tiendaActivaId'))) {
+        if (tiendaGuardada && ((!uParsed.esDemo && uParsed.role !== 'superadmin') || localStorage.getItem('tiendaActivaId'))) {
           setTienda(JSON.parse(tiendaGuardada))
         }
       } catch {
@@ -88,7 +88,7 @@ export function AuthProvider({ children }) {
     localStorage.setItem('token', datos.token)
     localStorage.setItem('usuario', JSON.stringify(usuarioSesion))
 
-    if (datos.role !== 'superadmin') {
+    if (datos.role !== 'superadmin' && !datos.esDemo) {
       await refrescarTienda()
     }
 
