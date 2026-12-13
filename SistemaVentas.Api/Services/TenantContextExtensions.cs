@@ -9,9 +9,8 @@ public static class TenantContextExtensions
     {
         var user = httpContext.User;
         var rol = user.FindFirst("role")?.Value ?? "";
-        var esDemo = user.FindFirst("es_demo")?.Value == "true";
 
-        if (rol == "superadmin" || esDemo)
+        if (rol == "superadmin")
         {
             if (httpContext.Request.Headers.TryGetValue("X-Tienda-Id", out var headerVal) &&
                 long.TryParse(headerVal.FirstOrDefault(), out var tiendaHeader) &&

@@ -100,7 +100,7 @@ public class AuthService : IAuthService
             SELECT u.id, u.name, u.username, u.email,
                    u.password AS PasswordHash,
                    u.role,
-                   CASE WHEN u.role = 'superadmin' OR IFNULL(u.es_demo, 0) = 1 THEN NULL ELSE IFNULL(u.tienda_id, 1) END AS TiendaId,
+                   CASE WHEN u.role = 'superadmin' THEN NULL WHEN IFNULL(u.es_demo, 0) = 1 THEN IFNULL((SELECT id FROM tiendas WHERE activa = 1 ORDER BY id ASC LIMIT 1), 1) ELSE IFNULL(u.tienda_id, 1) END AS TiendaId,
                    CASE WHEN u.role = 'superadmin' OR IFNULL(u.es_demo, 0) = 1 THEN 1 ELSE IFNULL(t.activa, 1) END AS TiendaActiva,
                    IFNULL(u.is_active, 0) AS IsActive,
                    IFNULL(u.status, '') AS Status,

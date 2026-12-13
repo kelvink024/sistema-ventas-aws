@@ -23,13 +23,10 @@ public class TiendaController : ControllerBase
         _env = env;
     }
 
-    [Authorize(Roles = "superadmin,gerente")]
+    [Authorize(Roles = "superadmin")]
     [HttpGet("todas")]
     public async Task<ActionResult<IEnumerable<TiendaDto>>> GetTodas()
     {
-        var rol = User.FindFirst("role")?.Value;
-        var esDemo = User.FindFirst("es_demo")?.Value == "true";
-        if (rol != "superadmin" && !esDemo) return Forbid();
         using var conn = new MySqlConnection(_connectionString);
         var lista = await conn.QueryAsync<TiendaDto>(
             """
